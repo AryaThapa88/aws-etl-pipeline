@@ -1,0 +1,29 @@
+environments:
+  local:
+    s3:
+      raw_bucket:       "my-datalake-local-raw"
+      processed_bucket: "my-datalake-local-processed"
+      curated_bucket:   "my-datalake-local-curated"
+    spark:
+      master:           "local[*]"
+      executor_memory:  "4g"
+
+  dev:
+    s3:
+      raw_bucket:       "my-datalake-dev-raw"
+      processed_bucket: "my-datalake-dev-processed"
+      curated_bucket:   "my-datalake-dev-curated"
+    spark:
+      master:           "yarn"
+      executor_memory:  "8g"
+      num_executors:    4
+
+  prod:
+    s3:
+      raw_bucket:       "my-datalake-prod-raw"
+      processed_bucket: "my-datalake-prod-processed"
+      curated_bucket:   "my-datalake-prod-curated"
+    spark:
+      master:           "yarn"
+      executor_memory:  "16g"
+      num_executors:    20
